@@ -29,7 +29,7 @@ COPY --from=builder /app/build ./build
 
 COPY --from=builder /app/public ./public
 
-# If use docker-compose to execute this Dockerfile, this EXPOSE is a good choice.
-EXPOSE 1122
-# Command will be provided by smithery.yaml
-CMD ["node", "build/index.js", "-t", "streamable"]
+# Azure Container Apps expects port 8080 by default
+EXPOSE 8080
+# Run with streamable HTTP transport, bind to all interfaces for container networking
+CMD ["node", "build/index.js", "-t", "streamable", "-h", "0.0.0.0", "-p", "8080"]
