@@ -1,6 +1,10 @@
 FROM node:lts-alpine AS base
 WORKDIR /app
 
+# Pull Alpine security updates, including OpenSSL 3.5.5-r0 or later
+# for CVE-2025-15467 and CVE-2025-11187
+RUN apk upgrade --no-cache
+
 # Create non-root user
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S appuser -u 1001 && \
